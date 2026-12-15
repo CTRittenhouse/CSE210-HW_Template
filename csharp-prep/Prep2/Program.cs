@@ -4,40 +4,43 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.Write("What is your grade percentage?  ");
+        Console.Write("What is your grade percentage? ");
         string userInput = Console.ReadLine();
         int number = int.Parse(userInput);
 
-        if (number >= 90 && number <= 100)
-
+        // Determine letter grade
+        string letter;
+        if (number >= 90)
         {
-            Console.WriteLine("Your grade is an A! ");
+            letter = "A";
         }
-        else if (number >= 80 && number <= 89)
+        else if (number >= 80)
         {
-            Console.WriteLine("Your grade is a B ");
+            letter = "B";
         }
-        else if (number >= 70 && number <= 79)
+        else if (number >= 70)
         {
-            Console.WriteLine("Your grade is a C ");
+            letter = "C";
         }
-        else if (number >= 60 && number <= 69)
+        else if (number >= 60)
         {
-            Console.WriteLine("Your grade is a D ");
-        }
-        else if (number >= 0 && number <= 59)
-        {
-            Console.WriteLine("Your grade is a F :( ");
-        }
-        else if (number > 100)
-        {
-            Console.WriteLine("Okay Big-Shot! Youre cool! ;) ");
+            letter = "D";
         }
         else
         {
-            Console.WriteLine("I didnt think that was possible... ");
+            letter = "F";
         }
 
+        Console.WriteLine($"Your grade is {letter}.");
 
+        // Check passing grade
+        if (number >= 70)
+        {
+            Console.WriteLine("Congratulations! You passed the class!");
+        }
+        else
+        {
+            Console.WriteLine("Keep trying! You can do it next time.");
+        }
     }
 }
