@@ -14,27 +14,30 @@ class Listing : BaseActivity
 
     public void RunActivity()
     {
-        if (!StartActivity())
-            return;
-
-        Random random = new Random();
-        Console.WriteLine(_prompts[random.Next(_prompts.Count)]);
-        Console.WriteLine("Enter one item per line. Press Enter on a blank line to check the time.");
-        RunCountDownMessage("Start in", 3, false);
-        StartTimer();
-        int count = 0;
-
-        while (!HasTimerExpired())
+        if (StartActivity())
         {
-            Console.Write("> ");
-            string item = Console.ReadLine();
-            if (item == null)
-                return;
-            if (item != "" && !HasTimerExpired())
-                count++;
-        }
+            Random random = new Random();
+            Console.WriteLine(_prompts[random.Next(_prompts.Count)]);
+            Console.WriteLine("Enter one item per line. Press Enter to check the time.");
+            RunCountDownMessage("Start in...", 5, 1000);
 
-        Console.WriteLine($"You listed {count} items.");
-        EndActivity();
+            List<string> items = new List<string>();
+            StartTimer();
+            int seconds = GetDuration();
+            while (seconds > 0)
+            {
+                Console.Write($"{seconds} seconds left > ");
+                string item = $"{Console.ReadLine()}";
+                if (item == "")
+                    Thread.Sleep(100);
+                else if (!HasTimerExpired())
+                    items.Add(item);
+
+                seconds = GetSecondsLeft(seconds);
+            }
+
+            Console.WriteLine($"You listed {items.Count} items.");
+            EndActivity();
+        }
     }
 }

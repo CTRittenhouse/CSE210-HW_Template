@@ -49,18 +49,28 @@ class BaseActivity
         return DateTime.Now >= _endTime;
     }
 
-    protected void RunCountDownMessage(string message, int seconds, bool timed)
+    protected int GetSecondsLeft(int seconds)
     {
-        if (timed && HasTimerExpired())
-            return;
+        DateTime now = DateTime.Now;
 
+        while (seconds > 0 && now.AddSeconds(seconds - 1) >= _endTime)
+            seconds--;
+        return seconds;
+    }
+
+    protected int GetDuration()
+    {
+        return _duration;
+    }
+
+    protected void RunCountDownMessage(string message, int seconds, int delay)
+    {
         Console.Write(message + " ");
         for (int i = seconds; i > 0; i--)
         {
-            if (timed && HasTimerExpired())
-                break;
-            Console.Write($"{i} ");
-            Thread.Sleep(1000);
+            Console.Write(i);
+            Thread.Sleep(delay);
+            Console.Write("\b \b");
         }
         Console.WriteLine();
     }
