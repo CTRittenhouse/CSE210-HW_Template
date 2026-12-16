@@ -9,7 +9,7 @@ class Program
         List<Video> videos = new List<Video>();
 
         // Add shop videos
-        Video tires = new Video("Reading Tire Wear", "Harry belafonte", 245);
+        Video tires = new Video("Reading Tire Wear", "Harry Belafonte", 245);
         tires.AddComment(new Comment("Sam", "Mine are worn on both edges."));
         tires.AddComment(new Comment("Amy", "The close up shots helped."));
         tires.AddComment(new Comment("Ben", "Can you cover uneven wear next?"));
